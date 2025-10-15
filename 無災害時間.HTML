@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>無災害カウンター</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #e0f7fa, #80deea);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+  }
+
+  #label {
+    font-size: 50px;
+    font-weight: bold;
+    color: #006064;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  #counter {
+    font-size: 150px;
+    font-weight: bold;
+    color: #004d40;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+  }
+
+  #footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 24px;
+    color: #004d40;
+  }
+</style>
+</head>
+<body>
+  <div id="label">無災害時間</div>
+  <div id="counter">4223:00:00</div>
+  <div id="footer">安全第一！</div>
+
+<script>
+  // 初期時間（秒単位）
+  let startTime = 4223 * 3600;
+
+  // 秒 → HH:MM:SS に変換
+  function formatTime(sec) {
+      let h = Math.floor(sec / 3600);
+      let m = Math.floor((sec % 3600) / 60);
+      let s = sec % 60;
+      return h.toString().padStart(4,'0') + ':' +
+             m.toString().padStart(2,'0') + ':' +
+             s.toString().padStart(2,'0');
+  }
+
+  // 1秒ごとにカウンター更新
+  setInterval(() => {
+      startTime++;
+      document.getElementById('counter').innerText = formatTime(startTime);
+  }, 1000);
+</script>
+</body>
+</html>
